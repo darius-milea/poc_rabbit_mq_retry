@@ -1,0 +1,42 @@
+{
+  "name": "rabbit-mq-ttl",
+  "version": "1.0.0",
+  "description": "RabbitMQ / Amazon MQ retry management POC with TTL & exponential backoff",
+  "main": "index.js",
+  "scripts": {
+    "setup": "node src/setup/setupQueues.js",
+    "setup:multi": "node src/setup/setupQueuesMulti.js",
+    "producer": "node src/publisher/publisher.js",
+    "consumer": "node src/consumer/mainConsumer.js",
+    "consumer:multi": "node src/consumer/mainConsumerMulti.js",
+    "dlq:monitor": "node src/consumer/dlqMonitor.js",
+    "test:single": "node tests/runner.js single",
+    "test:multi": "node tests/runner.js multi",
+    "test:all": "node tests/runner.js all",
+    "test:single:01": "node tests/single-retry-queue/01_happy_path.js",
+    "test:single:02": "node tests/single-retry-queue/02_retry_then_success.js",
+    "test:single:03": "node tests/single-retry-queue/03_max_retries_to_dlq.js",
+    "test:single:04": "node tests/single-retry-queue/04_backoff_timing.js",
+    "test:single:05": "node tests/single-retry-queue/05_header_preservation.js",
+    "test:multi:01": "node tests/multi-retry-queue/01_happy_path.js",
+    "test:multi:02": "node tests/multi-retry-queue/02_retry_then_success.js",
+    "test:multi:03": "node tests/multi-retry-queue/03_max_retries_to_dlq.js",
+    "test:multi:04": "node tests/multi-retry-queue/04_backoff_timing.js",
+    "test:multi:05": "node tests/multi-retry-queue/05_header_preservation.js"
+  },
+  "keywords": [
+    "rabbitmq",
+    "amqp",
+    "retry",
+    "ttl",
+    "dead-letter",
+    "exponential-backoff"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "amqplib": "^0.10.3",
+    "dotenv": "^16.4.5",
+    "winston": "^3.13.0"
+  }
+}
